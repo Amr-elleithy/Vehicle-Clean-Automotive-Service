@@ -53,14 +53,8 @@ function Users() {
         </button>
       </div>
       {showForm && (
-        <div
-          className="fixed inset-0 bg-black/40 flex items-center justify-center z-50"
-          onClick={() => setShowForm(false)}
-        >
-          <div
-            className="bg-white rounded-xl shadow-2xl w-full max-w-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50" onClick={() => setShowForm(false)}>
+          <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl" onClick={(e) => e.stopPropagation()}>
             {/* Header */}
             <div className="flex justify-between items-center border-b p-6">
               <h2 className="text-2xl font-bold">إضافة مستخدم جديد</h2>

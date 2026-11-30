@@ -21,12 +21,10 @@ function Login() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-100 via-indigo-100 to-purple-100">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
         <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">
-          {" "}
-          Welcome Back{" "}
+          {" "}Welcome Back{" "}
         </h1>
         <p className="text-center text-gray-500 mb-8">
-          {" "}
-          Sign in to your account{" "}
+          {" "}Sign in to your account{" "}
         </p>
         <form onSubmit={handleLogin} className="flex flex-col gap-5">
           <input

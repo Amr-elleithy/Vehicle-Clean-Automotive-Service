@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
-import { ChevronDown, X, CalendarCheck2, Users, Package, Gift, Receipt, FileText, CarFront, Sparkles} from "lucide-react";
+import { ChevronDown, X, CalendarCheck2, Users, Package, Gift, Receipt, FileText, CarFront, Sparkles, Bike } from "lucide-react";
 
 function Sidebar({ isOpen, onClose, onOpen }) {
 const [openSections, setOpenSections] = useState({
@@ -184,6 +184,11 @@ const [openSections, setOpenSections] = useState({
                 <Sparkles className="w-5 h-5 shrink-0" />
                 <span> الخدمات الاضافية </span>
               </NavLink>
+
+              <NavLink to="/admin/manage_bikers" className={linkClass} onClick={handleLinkClick}>
+                <Bike className="w-5 h-5 shrink-0" /> 
+              <span>ادارة البايكرز</span>
+              </NavLink>
             </nav>
           )}
         </div>
@@ -202,10 +207,12 @@ const [openSections, setOpenSections] = useState({
               <Sparkles className="w-5 h-5 shrink-0" />
               <span>الباقات</span>
                </NavLink>
+
               <NavLink to="/admin/gift" className={linkClass} onClick={handleLinkClick}>
               <Gift></Gift>
               <span>الهدايا</span>
                </NavLink>
+
               <NavLink to="/admin/points" className={linkClass} onClick={handleLinkClick}> 
               <Package />
               <span>ادارة النقاط</span>
@@ -227,6 +234,7 @@ const [openSections, setOpenSections] = useState({
               <Receipt />
               <span>ادارة الفواتير</span>
               </NavLink>
+              
               <NavLink to="/admin/manage_message" className={linkClass} onClick={handleLinkClick}> 
               <FileText />
               <span>ادارة الرسائل النصية</span>

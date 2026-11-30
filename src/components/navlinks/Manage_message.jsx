@@ -157,15 +157,12 @@ export default function Sms_list() {
             className="bg-white rounded-xl shadow-2xl w-full max-w-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header */}
             <div className="border-b p-6">
               <h2 className="text-2xl font-bold">إرسال رسالة نصية</h2>
             </div>
 
-            {/* Body */}
             <div className="p-6">
               <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-4">
-                {/* Receiver Type */}
                 <div className="col-span-2">
                   <label className="block mb-2 font-medium">نوع الإرسال</label>
 
@@ -181,7 +178,6 @@ export default function Sms_list() {
                   </select>
                 </div>
 
-                {/* Message */}
                 <div className="col-span-2">
                   <label className="block mb-2 font-medium">الرسالة</label>
 
@@ -195,7 +191,6 @@ export default function Sms_list() {
                   />
                 </div>
 
-                {/* Sender ID */}
                 <div className="col-span-2">
                   <label className="block mb-2 font-medium">Sender ID</label>
 
@@ -215,7 +210,6 @@ export default function Sms_list() {
                   </select>
                 </div>
 
-                {/* Buttons */}
                 <div className="col-span-2 flex justify-end gap-3 pt-4 border-t mt-2">
                   <button
                     type="button"

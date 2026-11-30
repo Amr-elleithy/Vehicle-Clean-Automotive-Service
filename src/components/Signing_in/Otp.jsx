@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { verifyOtp } from "../../api_contents/auth";
 
 function Otp() {
@@ -11,12 +11,9 @@ function Otp() {
     const code = enterOtp.join("");
     try {
       const response = await verifyOtp(code);
-      console.log(response);
       localStorage.setItem("auth_token", response.data.access_token);
-      navigate("/admin");
+      navigate("/admin",{replace: true});
     } catch (error) {
-      console.log("Full error:", error);
-      console.log("Response:", error.response?.data);
       alert("Invalid OTP. Please try again.");
     }
   };
@@ -38,6 +35,9 @@ function Otp() {
       inputRefs.current[index - 1]?.focus();
     }
   };
+  useEffect(() => {
+    inputRefs.current[0]?.focus();
+  }, []);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-100 via-blue-100 to-purple-100">

@@ -1,12 +1,15 @@
 import { useState } from "react";
 import {Menu, LogOut, LayoutDashboard  } from "lucide-react";
-import { useNavigate, Link  } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import { logout } from "../../api_contents/auth";
 
 function Navbar({ onMenuClick }) {
   const navigate = useNavigate();
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
-  const handleLogout = () => { sessionStorage.removeItem("otpVerified");
-    navigate("/");
+  const handleLogout = async () => {
+    await logout();
+    localStorage.removeItem("auth_token");
+    navigate("/", { replace: true });
   };
 
   return (

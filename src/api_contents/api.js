@@ -16,22 +16,9 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-export const Subscription = async ({
-  page,
-  limit,
-  search,
-  sortType,
-  status,
-}) => {
+export const Subscription = async ({ page, limit, search, sortType, status,}) => {
   const response = await api.get("/v1/subscription/admin", {
-    params: {
-      page,
-      limit,
-      isDeleted: false,
-      searchByInvoiceNumber: search || undefined,
-      sort: sortType,
-      status: status !== "all" ? status : undefined,
-    },
+    params: { page, limit, isDeleted: false, searchByInvoiceNumber: search || undefined, sort: sortType, status: status !== "all" ? status : undefined, },
   });
   return response.data;
 };
@@ -207,11 +194,11 @@ export const registerUser = async (userData) => {
   formData.append("role", userData.role);
 
   // Optional fields
-  formData.append("off_days", "");
-  formData.append("start_latitude", "");
-  formData.append("start_longitude", "");
-  formData.append("in_active_start_date", "");
-  formData.append("in_active_end_date", "");
+  // formData.append("off_days", "");
+  // formData.append("start_latitude", "");
+  // formData.append("start_longitude", "");
+  // formData.append("in_active_start_date", "");
+  // formData.append("in_active_end_date", "");
 
   // Avatar (only if selected)
   if (userData.avatarFile) {
@@ -220,6 +207,19 @@ export const registerUser = async (userData) => {
 
   const response = await api.post("/v1/auth/register", formData);
 
+  return response.data;
+};
+
+export const registerBiker = async (userData) => {
+  const formData = new FormData();
+  formData.append("first_name", userData.first_name);
+  formData.append("last_name", userData.last_name);
+  formData.append("phone", userData.phone);
+  formData.append("email", userData.email);
+  formData.append("role", "BIKER");
+  formData.append("start_latitude", userData.start_latitude ?? "");
+  formData.append("start_longitude", userData.start_longitude ?? "");
+  const response = await api.post("/v1/auth/register", formData);
   return response.data;
 };
 
@@ -332,6 +332,93 @@ export const post_services = async (serviceData) => {
     "/v1/service/create-service",
     serviceData
   );
+  return response.data;
+};
+
+export const bikers = async(page, limit, search, sortType, status) => {
+  const response = await api.get("/v1/biker/all-bikers", {
+    params: { 
+      page,
+      limit,
+      search: search || undefined,
+      sort: sortType !== "automatic" ? sortType : undefined,
+      status: status !== "all" ? status : undefined,
+    },
+  });
+  return response.data;
+}
+
+export const bikers_off_days = async(page, limit, search, sortType, status) => {
+  const response = await api.get("/v1/biker/all-bikers", {
+    params: { 
+      is_off_days: true,
+      page,
+      limit,
+      search: search || undefined,
+      sort: sortType !== "automatic" ? sortType : undefined,
+      status: status !== "all" ? status : undefined,
+    },
+  });
+  return response.data;
+}
+
+export const toggleBikerActive = async (userId, isActive) => {
+  const response = await api.put(`/v1/biker/${userId}/active-biker/${isActive}`);
+  return response.data;
+};
+
+export const updateBikerProfile = async (id, data) => {
+  const formData = new FormData();
+
+  formData.append("first_name", data.first_name ?? "");
+  formData.append("last_name", data.last_name ?? "");
+  formData.append("phone", data.phone ?? "");
+  formData.append("email", data.email ?? "");
+  formData.append("off_days", data.off_days ?? "");
+  formData.append("start_latitude", data.start_latitude ?? "");
+  formData.append("start_longitude", data.start_longitude ?? "");
+  formData.append(
+    "in_active_start_date",
+    data.in_active_start_date ?? ""
+  );
+  formData.append(
+    "in_active_end_date",
+    data.in_active_end_date ?? ""
+  );
+
+  if (data.file) {
+    formData.append("file", data.file);
+  }
+
+  const response = await api.put(
+    `/v1/biker/profile-biker/${id}`,
+    formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  );
+
+  return response.data;
+};
+
+export const getBikerById = async (id) => {
+  const response = await api.get(`/v1/biker/${id}`);
+  return response.data;
+};
+
+export const deleteBiker = async (userId) => {
+  const response = await api.delete(`/v1/biker/${userId}`);
+  return response.data;
+};
+
+export const updateBikerOffDays = async (userId, offDays = []) => {
+  const formData = new FormData();
+
+  formData.append("off_days", offDays.join(","));
+
+  const response = await api.put(`/v1/biker/profile-biker/${userId}`, formData);
   return response.data;
 };
 
