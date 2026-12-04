@@ -1,10 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 // import { useEffect } from "react";
-
 // import Login from "./components/Signing_in/Login";
 // import Otp from "./components/Signing_in/Otp";
 // import ProtectedRoute from "./components/Signing_in/ProtectedRoute";
-
 import Layout from "./components/Main_layouts/Layout";
 import Dashboard from "./components/Main_layouts/Dashboard";
 import Booking from "./components/navlinks/Booking";
